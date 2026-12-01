@@ -90,6 +90,10 @@ class CourseRequest extends FormRequest
                 if ($this->overlapsAnotherCourse()) {
                     $validator->errors()->add('starts_at', 'Ce créneau chevauche un autre cours que vous enseignez déjà.');
                 }
+
+                if ($this->usesClosedRoom()) {
+                    $validator->errors()->add('room', 'Cette salle est fermée et ne peut pas accueillir de cours.');
+                }
             },
         ];
     }
@@ -117,6 +121,17 @@ class CourseRequest extends FormRequest
             ->when($this->editedCourse(), fn ($query, Course $course) => $query->whereKeyNot($course->id))
             ->where('starts_at', '<', $this->string('ends_at').':00')
             ->where('ends_at', '>', $this->string('starts_at').':00')
+            ->exists();
+    }
+
+    /**
+     * Determine if the selected room is closed.
+     */
+    private function usesClosedRoom(): bool
+    {
+        return \App\Models\Salle::query()
+            ->where('salle', $this->input('room'))
+            ->where('status', 'fermee')
             ->exists();
     }
 }

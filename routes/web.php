@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\GroupController;
 use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\SalleController;
 use App\Http\Controllers\CourseController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,5 +21,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('{group}', [GroupController::class, 'destroy'])->name('.destroy');
     });
 });
+
+ Route::post('/salles', [SalleController::class, 'store']);
+ Route::middleware(['auth', 'verified', 'can:manage-salles']) ->name('salle.store');
 
 require __DIR__.'/settings.php';

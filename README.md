@@ -71,3 +71,17 @@ La branche `draft` contient une solution de l'exercice des jours spéciaux. Cons
 ```bash
 git switch draft
 ```
+
+- En tant qu'**administrateur**, je veux fermer une salle en indiquant un motif (travaux, panne, inondation…), pour qu'aucun cours n'y soit programmé.
+- En tant qu'**administrateur**, je veux voir la liste des salles fermées.
+- En tant qu'**administrateur**, je veux rouvrir une salle, pour qu'on puisse de nouveau y programmer des cours.
+- En tant que **professeur**, je ne peux pas programmer un cours dans une salle fermée.
+- En tant que **professeur**, je ne peux pas déplacer un de mes cours dans une salle fermée.
+- En tant que **professeur** ou **étudiant**, je ne peux pas fermer ni rouvrir une salle.
+
+
+
+AGBODJOGBE Ruth
+ADAM Samirath
+ATTAKOUN Huguette
+KOUGBLENOU Aniel

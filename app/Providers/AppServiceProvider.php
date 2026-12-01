@@ -33,6 +33,7 @@ class AppServiceProvider extends ServiceProvider
         View::addNamespace('pages', resource_path('views/pages'));
 
         Gate::define('manage-groups', fn (User $user): bool => $user->isAdmin());
+        Gate::define('manage-salles', fn (User $user): bool => $user->isAdmin());
     }
 
     /**
