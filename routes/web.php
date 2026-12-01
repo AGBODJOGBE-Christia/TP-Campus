@@ -20,9 +20,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::put('{group}', [GroupController::class, 'update'])->name('.update');
         Route::delete('{group}', [GroupController::class, 'destroy'])->name('.destroy');
     });
-});
 
- Route::post('/salles', [SalleController::class, 'store']);
- Route::middleware(['auth', 'verified', 'can:manage-salles']) ->name('salle.store');
+    Route::middleware(['can:manage-salles'])->prefix('admin/salles')->name('admin.salle.')->group(function () {
+        Route::post('{salle}/close', [SalleController::class, 'close'])->name('close');
+        Route::post('{salle}/open', [SalleController::class, 'open'])->name('open');
+    });
+
+    Route::post('/salles', [SalleController::class, 'store'])
+        ->middleware(['auth', 'verified', 'can:manage-salles'])
+        ->name('salle.store');
+});
 
 require __DIR__.'/settings.php';
